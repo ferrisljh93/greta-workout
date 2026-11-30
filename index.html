@@ -86,22 +86,22 @@ a{color:var(--mint)}
 var SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbwbwgqyt50avHh7YKPnRR3GY3fOGOPDTdTmI_wIxlxgYpQhgNxYf6ZSNzE-VQtwuw/exec";
 var PROGRAM=[
 {day:1,name:"Legs",color:"var(--day1)",muscles:"Quads · Glutes · Calves · Core",exercises:[
-{name:"Leg extension",target:"10–15 reps",startKg:10,icon:"legext",muscle:"Quadriceps",cue:"Sit tall, roller just above your ankles. Straighten smoothly, pause at the top, lower slowly — no swinging."},
-{name:"Barbell squat or leg press",target:"8–15 reps",startKg:40,icon:"press",muscle:"Quads & glutes",cue:"Leg press is the friendly start: feet shoulder-width, knees tracking over toes. Lower to ~90°, push through your whole foot."},
-{name:"Standing calf raise",target:"12–20 reps",startKg:10,icon:"calf",muscle:"Calves",cue:"Balls of your feet on the step edge. Rise onto your toes, pause, then lower into a full stretch."},
-{name:"Weighted cable crunch",target:"10–15 reps",startKg:10,icon:"crunch",muscle:"Abs",note:"Do last, after squat / leg press",cue:"Kneel facing the cable, rope by your ears. Curl ribs toward pelvis — arms stay still; abs do the work."}]},
+{name:"Leg extension",target:"10–15 reps",startKg:10,icon:"legext",equip:"machine",muscle:"Quadriceps",cue:"Sit tall, roller just above your ankles. Straighten smoothly, pause at the top, lower slowly — no swinging."},
+{name:"Leg press",target:"8–15 reps",startKg:40,icon:"press",equip:"machine",muscle:"Quads & glutes",cue:"Feet shoulder-width on the platform, knees tracking over your toes. Lower to about 90°, then push through your whole foot — don’t lock your knees hard at the top."},
+{name:"Standing calf raise",target:"12–20 reps",startKg:10,icon:"calf",equip:"machine",muscle:"Calves",cue:"Balls of your feet on the step edge. Rise onto your toes, pause, then lower into a full stretch."},
+{name:"Weighted cable crunch",target:"10–15 reps",startKg:10,icon:"crunch",equip:"machine",muscle:"Abs",note:"Do last, after the leg press",cue:"Kneel facing the cable, rope by your ears. Curl ribs toward pelvis — arms stay still; abs do the work."}]},
 {day:2,name:"Chest & Back",color:"var(--day2)",muscles:"Chest · Back · Lats",exercises:[
-{name:"Pec deck or dumbbell flyes",target:"6–10 reps",startKg:10,icon:"fly",muscle:"Chest",cue:"Soft elbow bend, shoulders down and back. Wide hugging arc, squeeze a second, return slowly."},
-{name:"Incline press (Smith machine or barbell)",target:"6–10 reps",startKg:10,icon:"incline",muscle:"Upper chest",cue:"Smith machine fixes the bar path for you. Lower to upper-chest height with control, press up."},
-{name:"Close-grip, palms-up pulldown",target:"6–10 reps",startKg:15,icon:"pulldown",muscle:"Lats & biceps",cue:"Palms facing you, hands inside shoulder width. Pull to upper chest, elbows driving down — no swinging."},
-{name:"Bent-over barbell row (chest-supported row as an alternative)",target:"6–10 reps",startKg:15,icon:"row",muscle:"Mid-back",cue:"Chest-supported row is a great start: chest on pad, pull to lower ribs, squeeze shoulder blades."}]},
+{name:"Pec deck",target:"6–10 reps",startKg:10,icon:"fly",equip:"machine",muscle:"Chest",cue:"Forearms resting on the pads, soft elbow bend, shoulders down and back. Bring the pads together in a wide hugging arc, squeeze for a second, return slowly."},
+{name:"Smith machine incline press",target:"6–10 reps",startKg:10,icon:"incline",equip:"machine",muscle:"Upper chest",cue:"Smith machine fixes the bar path for you. Lower to upper-chest height with control, press up."},
+{name:"Close-grip, palms-up pulldown",target:"6–10 reps",startKg:15,icon:"pulldown",equip:"machine",muscle:"Lats & biceps",cue:"Palms facing you, hands inside shoulder width. Pull to upper chest, elbows driving down — no swinging."},
+{name:"Chest-supported row",target:"6–10 reps",startKg:15,icon:"row",equip:"machine",muscle:"Mid-back",cue:"Chest firmly on the pad, arms hanging straight down. Pull to your lower ribs, squeeze your shoulder blades, lower slowly."}]},
 {day:3,name:"Shoulders & Arms",color:"var(--day3)",muscles:"Shoulders · Biceps · Triceps",exercises:[
-{name:"Shoulder press (dumbbell or Smith machine)",target:"6–10 reps",startKg:5,icon:"ohp",muscle:"Shoulders",cue:"Press straight up, biceps near ears. Lower to about ear height with control."},
-{name:"Dumbbell lateral raise",target:"8–12 reps",startKg:2,icon:"lateral",muscle:"Side shoulders",cue:"Soft elbow bend. Raise to shoulder height only, leading with elbows, lower slowly — no swinging."},
-{name:"Barbell curl",target:"6–10 reps",startKg:10,icon:"curl",muscle:"Biceps",cue:"Elbows pinned at your sides. Curl without rocking, lower all the way down slowly."},
-{name:"Triceps dip or close-grip bench press",target:"6–10 reps",startKg:10,icon:"dip",muscle:"Triceps",cue:"Close-grip bench is gentler: hands under shoulders, elbows close, bar to lower chest, press up."}]}
+{name:"Dumbbell shoulder press",target:"6–10 reps",startKg:5,icon:"ohp",equip:"db",muscle:"Shoulders",cue:"Dumbbells at shoulder height, palms facing forward. Press straight up until your arms are nearly straight, then lower to about ear height with control."},
+{name:"Dumbbell lateral raise",target:"8–12 reps",startKg:2,icon:"lateral",equip:"db",muscle:"Side shoulders",cue:"Soft elbow bend. Raise to shoulder height only, leading with elbows, lower slowly — no swinging."},
+{name:"Barbell curl",target:"6–10 reps",startKg:10,icon:"curl",equip:"bb",muscle:"Biceps",cue:"Elbows pinned at your sides. Curl without rocking, lower all the way down slowly."},
+{name:"Close-grip bench press",target:"6–10 reps",startKg:10,icon:"dip",equip:"bb",muscle:"Triceps",cue:"Hands close together, under your shoulders, elbows tucked to your sides. Lower the bar to your lower chest, then press up."}]}
 ];
-var STORE_KEY="greta-workout-web-v1";var DRAFT_KEY="greta-workout-draft-v2";var LB_PER_KG=2.20462;
+var STORE_KEY="greta-workout-web-v1";var DRAFT_KEY="greta-workout-draft-v3";var LB_PER_KG=2.20462;
 function defaultStore(){return{version:1,sessions:[],nextDay:1,unit:"kg",hintDismissed:false,updatedAt:"1970-01-01T00:00:00.000Z"}}
 function loadStore(){try{var raw=localStorage.getItem(STORE_KEY);if(!raw)return defaultStore();var s=JSON.parse(raw);if(!s||!Array.isArray(s.sessions))return defaultStore();if(!s.nextDay||s.nextDay<1||s.nextDay>3)s.nextDay=1;if(s.unit!=="lb")s.unit="kg";if(typeof s.updatedAt!=="string")s.updatedAt="1970-01-01T00:00:00.000Z";return s}catch(e){return defaultStore()}}
 var store=loadStore();
@@ -131,6 +131,24 @@ function pullSnapshot(){if(!syncActive())return;setSyncState("syncing");fetch(SY
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function dayMeta(day){for(var i=0;i<PROGRAM.length;i++)if(PROGRAM[i].day===day)return PROGRAM[i];return PROGRAM[0]}
 function round25(v){return Math.round(v/2.5)*2.5}
+function exStepKg(ex){return ex&&ex.equip==="db"?1:2.5}
+function warmupKgs(ex,workKg){
+var step=exStepKg(ex);var out=[];
+[0.5,0.75].forEach(function(p){var w=Math.floor(workKg*p/step)*step;if(w<=0)w=step;if(w>=workKg)return;if(out.length&&w<=out[out.length-1])return;out.push(Math.round(w*100)/100)});
+if(!out.length&&step<workKg)out.push(step);
+return out;
+}
+function applyWarmups(cur,ex,workDisp){
+var n=parseNum(workDisp);var ws=n!=null?warmupKgs(ex,toKg(n)):[];
+cur.w1w=ws.length?fmtNum(fromKg(ws[0])):"";cur.w1r=ws.length?"10":"";
+cur.w2w=ws.length>1?fmtNum(fromKg(ws[1])):"";cur.w2r=ws.length>1?"5":"";
+}
+function wuRowsHtml(cur,unit){
+if(!cur.w1w)return '<div class="wu-row"><span>No warm-ups needed at this weight</span></div>';
+var h='<div class="wu-row"><span>Warm-up 1 \u00b7 \u224850% \u00d7 10</span><strong>'+esc(cur.w1w)+" "+unit+"</strong></div>";
+if(cur.w2w)h+='<div class="wu-row"><span>Warm-up 2 \u00b7 \u224875% \u00d7 5</span><strong>'+esc(cur.w2w)+" "+unit+"</strong></div>";
+return h;
+}
 function fmtNum(n){var r=Math.round(n*10)/10;return Number.isInteger(r)?String(r):r.toFixed(1)}
 function fromKg(kg){return store.unit==="kg"?kg:kg*LB_PER_KG}
 function toKg(v){var kg=store.unit==="kg"?v:v/LB_PER_KG;return Math.round(kg*100)/100}
@@ -167,6 +185,63 @@ dip:'<path d="M14 12v28M50 12v28"/><circle cx="32" cy="18" r="5"/><path d="M32 2
 inner=map[icon]||map.curl;
 return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 64 64" aria-hidden="true"><g '+c+'>'+inner+"</g></svg>";
 }
+/* ---------- instructional diagrams: START & FINISH positions, equipment, movement arrows ---------- */
+var FIGA='stroke="#8CE8BF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+var EQPA='stroke="#7E8CA1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+var ARWA='stroke="#F4BE70" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+function jdot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="2.7" fill="#8CE8BF"/>'}
+function fhead(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="#191F29" stroke="#8CE8BF" stroke-width="3"/>'}
+function gnd(){return '<line x1="4" y1="152" x2="146" y2="152" stroke="#2A3345" stroke-width="2"/>'}
+function dbell(x,y){return '<g stroke="#7E8CA1" stroke-width="2.6" stroke-linecap="round"><path d="M'+(x-9)+' '+y+'h18"/><path d="M'+(x-9)+' '+(y-4)+'v8"/><path d="M'+(x+9)+' '+(y-4)+'v8"/></g>'}
+var DIAGRAMS={
+legext:{label:"Diagram: leg extension — start with knees bent and the roller at your ankles; finish with knees straight.",
+s:gnd()+'<g '+EQPA+'><path d="M38 60v34M38 94h48M58 94v58"/><circle cx="94" cy="110" r="4"/><path d="M94 110v16"/><circle cx="94" cy="131" r="5.5"/></g><g '+FIGA+'><path d="M56 44v48M56 56l18 32M56 92h38M94 92v36"/></g>'+fhead(56,36)+jdot(94,92),
+f:gnd()+'<g '+EQPA+'><path d="M38 60v34M38 94h48M58 94v58"/><circle cx="94" cy="110" r="4"/><path d="M94 110l36-25"/><circle cx="134" cy="83" r="5.5"/></g><g '+FIGA+'><path d="M56 44v48M56 56l18 32M56 92h38M94 92l38-8"/></g>'+fhead(56,36)+jdot(94,92)+'<path '+ARWA+' d="M100 124a34 34 0 0 0 26-26"/><path '+ARWA+' d="M126 98l-11 1M126 98l-1-11"/>'},
+press:{label:"Diagram: leg press — start with knees bent; finish with legs pressed nearly straight.",
+s:gnd()+'<g '+EQPA+'><path d="M22 148l92-86M30 152l92-86M14 138l18-36"/><path d="M102 46l24 28" stroke-width="5"/></g><g '+FIGA+'><path d="M46 130l-16-26M46 130l38-30M84 100l28-40M30 104l18 18"/></g>'+fhead(25,94)+jdot(84,100),
+f:gnd()+'<g '+EQPA+'><path d="M22 148l92-86M30 152l92-86M14 138l18-36"/><path d="M102 46l24 28" stroke-width="5"/></g><g '+FIGA+'><path d="M46 130l-16-26M46 130l34-36M80 94l32-34M30 104l18 18"/></g>'+fhead(25,94)+jdot(80,94)+'<path '+ARWA+' d="M92 88l14-16"/><path '+ARWA+' d="M106 72l-10 1M106 72l-1-10"/>'},
+calf:{label:"Diagram: calf raise — start with heels lowered below the step; finish up on your toes.",
+s:gnd()+'<rect x="76" y="140" width="48" height="12" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+EQPA+'><path d="M26 14v138M26 28h58M84 28v56M64 84h38"/></g><g '+FIGA+'><path d="M86 86v38M86 124v14M70 148l16-10 14 2"/></g>'+fhead(90,66),
+f:gnd()+'<rect x="76" y="140" width="48" height="12" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+EQPA+'><path d="M26 14v138M26 28h58M84 28v46M64 74h38"/></g><g '+FIGA+'><path d="M86 76v38M86 114l2 16M70 126l18 4 12 10"/></g>'+fhead(90,56)+'<path '+ARWA+' d="M136 146v-26M136 120l-4 8M136 120l4 8M136 146l-4-8M136 146l4-8"/>'},
+crunch:{label:"Diagram: cable crunch — start kneeling tall holding the rope by your head; finish curled forward, ribs to pelvis.",
+s:gnd()+'<g '+EQPA+'><path d="M24 10v142M8 152h56"/><circle cx="24" cy="18" r="5"/><path d="M24 18l26 32"/></g><g '+FIGA+'><path d="M98 146h28M98 146l-6-36M92 110l-10-38M82 72l-19-15M63 57l-13-7M50 50l-5 12M50 50l7 10"/></g>'+fhead(73,60)+jdot(98,146)+jdot(63,57),
+f:gnd()+'<g '+EQPA+'><path d="M24 10v142M8 152h56"/><circle cx="24" cy="18" r="5"/><path d="M24 18l17 45"/></g><g '+FIGA+'><path d="M98 146h28M98 146l-6-36M92 110q-16-14-26-26M66 84l-14-13M52 71l-11-8M41 63l-4 11M41 63l7 10"/></g>'+fhead(56,79)+jdot(98,146)+jdot(52,71)+'<path '+ARWA+' d="M88 46a30 30 0 0 0-24 14"/><path '+ARWA+' d="M64 60l11-1M64 60l1 11"/>'},
+fly:{label:"Diagram: pec deck — start with the pads wide; finish with the pads together in front of your chest.",
+s:gnd()+'<rect x="63" y="42" width="24" height="62" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+EQPA+'><path d="M16 16h118M44 16l-17 36M106 16l17 36M75 110v30M50 110h50"/></g><rect x="15" y="52" width="11" height="44" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><rect x="124" y="52" width="11" height="44" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+FIGA+'><path d="M75 40v66M75 106l-14 20M61 126v22M75 106l14 20M89 126v22M61 56l-26 4M35 60l-8 32M89 56l26 4M115 60l8 32"/></g>'+fhead(75,32)+jdot(35,60)+jdot(115,60),
+f:gnd()+'<rect x="63" y="42" width="24" height="62" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+EQPA+'><path d="M16 16h118M44 16l19 32M106 16l-19 32M75 110v30M50 110h50"/></g><rect x="53" y="48" width="11" height="44" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><rect x="86" y="48" width="11" height="44" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+FIGA+'><path d="M75 40v66M75 106l-14 20M61 126v22M75 106l14 20M89 126v22M61 56l-9 6M52 62l-3 30M89 56l9 6M98 62l3 30"/></g>'+fhead(75,32)+jdot(52,62)+jdot(98,62)+'<path '+ARWA+' d="M12 74h16M28 74l-7-4M28 74l-7 4M138 74h-16M122 74l7-4M122 74l7 4"/>'},
+incline:{label:"Diagram: Smith machine incline press — start with the bar at upper chest; finish with arms extended.",
+s:gnd()+'<g '+EQPA+'><path d="M118 8v144M100 8h34M30 138v14"/><path d="M20 138h34M50 136l48-54"/></g><circle cx="118" cy="62" r="8" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><path d="M104 62h28" stroke="#7E8CA1" stroke-width="2.6"/><g '+FIGA+'><path d="M85 82l-33 46M52 128l-16 12M36 140l-4 10M85 82l13 18M98 100l16-36"/></g>'+fhead(93,70)+jdot(98,100),
+f:gnd()+'<g '+EQPA+'><path d="M118 8v144M100 8h34M30 138v14"/><path d="M20 138h34M50 136l48-54"/></g><circle cx="118" cy="28" r="8" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><path d="M104 28h28" stroke="#7E8CA1" stroke-width="2.6"/><g '+FIGA+'><path d="M85 82l-33 46M52 128l-16 12M36 140l-4 10M85 82l15-24M100 58l14-28"/></g>'+fhead(93,70)+jdot(100,58)+'<path '+ARWA+' d="M136 60v-26M136 34l-4 8M136 34l4 8"/>'},
+pulldown:{label:"Diagram: pulldown — start with arms up, holding the bar with a close underhand grip; finish with the bar at your upper chest.",cap:"Palms facing you · hands close together",
+s:gnd()+'<rect x="16" y="10" width="118" height="13" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+EQPA+'><path d="M75 23v13"/><path d="M50 36h50" stroke-width="4"/><path d="M46 118h58M50 109h50M75 120v20"/></g><g '+FIGA+'><path d="M75 54v62M75 116l-18 4M57 120v28M75 116l18 4M93 120v28M61 60l-10-15M51 45l18-9M89 60l10-15M99 45l-18-9"/></g>'+fhead(75,46)+jdot(51,45)+jdot(99,45)+jdot(69,36)+jdot(81,36),
+f:gnd()+'<rect x="16" y="10" width="118" height="13" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+EQPA+'><path d="M75 23v49"/><path d="M52 72h46" stroke-width="4"/><path d="M46 118h58M50 109h50M75 120v20"/></g><g '+FIGA+'><path d="M75 54v62M75 116l-18 4M57 120v28M75 116l18 4M93 120v28M61 60l-6 26M55 86l14-14M89 60l6 26M95 86l-14-14"/></g>'+fhead(75,46)+jdot(55,86)+jdot(95,86)+jdot(69,72)+jdot(81,72)},
+row:{label:"Diagram: chest-supported row — start with arms hanging straight down; finish with the weights pulled to your lower ribs.",
+s:gnd()+'<g '+EQPA+'><path d="M34 126l60-56" stroke-width="5"/><path d="M44 124v28M16 152h112M24 134h20"/></g><g '+FIGA+'><path d="M46 118l42-42M46 118l-18 12M28 130l-4 18M88 76l2 24M90 100v24"/></g>'+fhead(99,64)+jdot(28,130)+jdot(90,100)+dbell(90,128),
+f:gnd()+'<g '+EQPA+'><path d="M34 126l60-56" stroke-width="5"/><path d="M44 124v28M16 152h112M24 134h20"/></g><g '+FIGA+'><path d="M46 118l42-42M46 118l-18 12M28 130l-4 18M88 76l-22 14M66 90l10 18"/></g>'+fhead(99,64)+jdot(28,130)+jdot(66,90)+dbell(76,112)+'<path '+ARWA+' d="M106 124q-10-16-24-24"/><path '+ARWA+' d="M82 100l11-2M82 100l0 11"/>'},
+ohp:{label:"Diagram: dumbbell shoulder press — start with dumbbells at shoulder height; finish pressed overhead.",
+s:gnd()+'<rect x="62" y="34" width="26" height="68" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+EQPA+'><path d="M46 108h58M75 108v32"/></g><g '+FIGA+'><path d="M75 34v70M75 104l-17 18M58 122v26M75 104l17 18M92 122v26M62 46l-17 16M45 62l2-14M88 46l17 16M105 62l-2-14"/></g>'+fhead(75,26)+jdot(45,62)+jdot(105,62)+dbell(47,44)+dbell(103,44),
+f:gnd()+'<rect x="62" y="34" width="26" height="68" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><g '+EQPA+'><path d="M46 108h58M75 108v32"/></g><g '+FIGA+'><path d="M75 34v70M75 104l-17 18M58 122v26M75 104l17 18M92 122v26M62 46l-7-22M55 24l4-16M88 46l7-22M95 24l-4-16"/></g>'+fhead(75,26)+jdot(55,24)+jdot(95,24)+dbell(59,5)+dbell(91,5)+'<path '+ARWA+' d="M28 46v-20M28 26l-4 8M28 26l4 8M122 46v-20M122 26l-4 8M122 26l4 8"/>'},
+lateral:{label:"Diagram: dumbbell lateral raise — start with dumbbells at your sides; finish at shoulder height with a soft elbow bend.",
+s:gnd()+'<g '+FIGA+'><path d="M75 32v60M75 92l-12 56M75 92l12 56M63 42l-9 24M54 66l-4 26M87 42l9 24M96 66l4 26"/></g>'+fhead(75,24)+jdot(54,66)+jdot(96,66)+dbell(50,96)+dbell(100,96),
+f:gnd()+'<g '+FIGA+'><path d="M75 32v60M75 92l-12 56M75 92l12 56M63 42l-24-4M39 38l-18 6M87 42l24-4M111 38l18 6"/></g>'+fhead(75,24)+jdot(39,38)+jdot(111,38)+dbell(21,44)+dbell(129,44)+'<path '+ARWA+' d="M42 84a46 46 0 0 1-18-30"/><path '+ARWA+' d="M24 54l11 3M24 54l-1 11"/><path '+ARWA+' d="M108 84a46 46 0 0 0 18-30"/><path '+ARWA+' d="M126 54l-11 3M126 54l1 11"/>'},
+curl:{label:"Diagram: barbell curl — start with the bar at your thighs, elbows pinned; finish curled up.",
+s:gnd()+'<g '+EQPA+'><path d="M34 100h82" stroke-width="4"/></g><rect x="26" y="89" width="8" height="22" fill="#212836" stroke="#7E8CA1" stroke-width="2.4"/><rect x="116" y="89" width="8" height="22" fill="#212836" stroke="#7E8CA1" stroke-width="2.4"/><g '+FIGA+'><path d="M75 32v60M75 92l-12 56M75 92l12 56M63 42l-3 28M60 70l-3 30M87 42l3 28M90 70l3 30"/></g>'+fhead(75,24)+jdot(60,70)+jdot(90,70)+jdot(57,100)+jdot(93,100),
+f:gnd()+'<g '+EQPA+'><path d="M38 56h74" stroke-width="4"/></g><rect x="30" y="45" width="8" height="22" fill="#212836" stroke="#7E8CA1" stroke-width="2.4"/><rect x="112" y="45" width="8" height="22" fill="#212836" stroke="#7E8CA1" stroke-width="2.4"/><g '+FIGA+'><path d="M75 32v60M75 92l-12 56M75 92l12 56M63 42l-6 30M57 72l6-16M87 42l6 30M93 72l-6-16"/></g>'+fhead(75,24)+jdot(57,72)+jdot(93,72)+jdot(63,56)+jdot(87,56)+'<path '+ARWA+' d="M38 92q-12-26 6-36"/><path '+ARWA+' d="M44 56l-11-3M44 56l3 11"/><path '+ARWA+' d="M112 92q12-26-6-36"/><path '+ARWA+' d="M106 56l11-3M106 56l-3 11"/>'},
+dip:{label:"Diagram: close-grip bench press — start with the bar at your lower chest; finish with arms extended.",cap:"Hands close together · elbows tucked",
+s:gnd()+'<g '+EQPA+'><path d="M16 112h104" stroke-width="5"/><path d="M28 112v40M106 112v40"/></g><circle cx="70" cy="74" r="9" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><path d="M56 74h28" stroke="#7E8CA1" stroke-width="2.6"/><g '+FIGA+'><path d="M40 105l54 2M94 107l19 7M113 114v34M56 103l-11 17M45 120l21-42"/></g>'+fhead(31,99)+jdot(113,114)+jdot(45,120),
+f:gnd()+'<g '+EQPA+'><path d="M16 112h104" stroke-width="5"/><path d="M28 112v40M106 112v40"/></g><circle cx="67" cy="48" r="9" fill="#212836" stroke="#7E8CA1" stroke-width="2.6"/><path d="M53 48h28" stroke="#7E8CA1" stroke-width="2.6"/><g '+FIGA+'><path d="M40 105l54 2M94 107l19 7M113 114v34M56 103l5-25M61 78l4-26"/></g>'+fhead(31,99)+jdot(113,114)+jdot(61,78)+'<path '+ARWA+' d="M92 72v-20M92 52l-4 8M92 52l4 8"/>'}
+};
+function exDiagram(icon){
+var P=DIAGRAMS[icon]||DIAGRAMS.curl;
+return '<svg viewBox="0 0 320 200" style="width:100%;height:auto;display:block;max-width:360px;margin:0 auto" role="img" aria-label="'+P.label+'">'
++'<text x="77" y="14" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="#9AA6B8">START</text>'
++'<text x="243" y="14" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="#9AA6B8">FINISH</text>'
++'<path d="M154 100h12m0 0-5-5m5 5-5 5" stroke="#F4BE70" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
++'<g transform="translate(2,22)">'+P.s+'</g><g transform="translate(168,22)">'+P.f+'</g>'
++(P.cap?'<text x="160" y="193" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9AA6B8">'+P.cap+'</text>':"")
++"</svg>";
+}
+
 function muscleSvg(day){
 var hi={1:["quads","glutes","calves","abs"],2:["chest","back","lats"],3:["delts","biceps","triceps"]}[day];
 function col(id){return hi.indexOf(id)>=0?"#8CE8BF":"#2A3345"}
@@ -227,8 +302,8 @@ view={kind:"workout"};saveTrain();render();window.scrollTo(0,0);
 function prepCurrent(){
 var meta=dayMeta(train.day);var ex=meta.exercises[train.idx];if(!ex)return;
 if(train.saved[ex.name]){train.cur=JSON.parse(JSON.stringify(train.saved[ex.name]));return}
-var last=lastWorking(ex.name);var startDisp=last?fromKg(last.weightKg):fromKg(ex.startKg);var w=fmtNum(round25(startDisp));
-train.cur={w:w,r:last&&last.reps!=null?String(last.reps):"",w1w:fmtNum(round25(Number(w)*0.5)),w1r:"10",w2w:fmtNum(round25(Number(w)*0.75)),w2r:"5"};
+var last=lastWorking(ex.name);var workKg=last?last.weightKg:Math.round(ex.startKg/exStepKg(ex))*exStepKg(ex);
+train.cur={w:fmtNum(fromKg(workKg)),r:last&&last.reps!=null?String(last.reps):"",w1w:"",w1r:"",w2w:"",w2r:""};applyWarmups(train.cur,ex,train.cur.w);
 }
 function renderTrainHome(){
 var html="<h1>Train</h1>";html+='<p class="dim" style="margin-top:.3rem">Pick today\u2019s workout. One exercise at a time, big buttons, no rush.</p>';
@@ -241,19 +316,18 @@ var db=document.getElementById("discard-btn");if(db)db.addEventListener("click",
 function renderWorkout(){
 if(!train){view={kind:"train"};renderTrainHome();return}
 if(!train.cur)prepCurrent();
-var meta=dayMeta(train.day);var ex=meta.exercises[train.idx];var unit=store.unit;var last=lastWorking(ex.name);var total=meta.exercises.length;
+var meta=dayMeta(train.day);var ex=meta.exercises[train.idx];var unit=store.unit;var wstep=ex.equip==="db"?"1":"2.5";var last=lastWorking(ex.name);var total=meta.exercises.length;
 var html="";html+='<div style="display:flex;justify-content:space-between;align-items:center"><button type="button" class="btn btn-secondary" id="w-back" style="min-height:48px;padding:.45rem 1rem">← Train</button><span class="small dim">Day '+train.day+" · "+esc(meta.name)+"</span></div>";
 html+='<div class="prog-steps">';for(var i=0;i<total;i++){html+='<i class="'+(train.saved[meta.exercises[i].name]?"on":i===train.idx?"cur":"")+'"></i>'}html+="</div>";
 html+='<div class="overview">';meta.exercises.forEach(function(e2,i2){html+='<span class="ov'+(train.saved[e2.name]?" done":i2===train.idx?" cur":"")+'">'+(train.saved[e2.name]?"✓ ":"")+(i2+1)+". "+esc(e2.name.split(" or ")[0].split(" (")[0].slice(0,16))+"</span>"});html+="</div>";
 html+='<p class="tiny dim" style="margin-top:.7rem">Exercise '+(train.idx+1)+" of "+total+" · "+esc(ex.target)+'</p><h1 style="font-size:24px;margin-top:.15rem">'+esc(ex.name)+"</h1>";
-html+='<div class="exvis" style="margin-top:.9rem"><div>'+exVisual(ex.icon,72)+'</div><div><div class="small" style="font-weight:800;color:var(--mint)">'+esc(ex.muscle)+'</div><p class="small" style="margin:.25rem 0 0">'+esc(ex.cue)+(ex.note?' <span class="dim">'+esc(ex.note)+"</span>":"")+"</p></div></div>";
-if(last){html+='<p class="small" style="margin-top:.9rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.6rem .8rem">Last session: <strong>'+fmtNum(fromKg(last.weightKg))+" "+unit+" × "+(last.reps!=null?last.reps:"—")+"</strong> <span class='dim'>("+fmtDate(last.date)+")</span></p>"}else{html+='<p class="small dim" style="margin-top:.9rem">First time on this one — suggested start ~'+fmtNum(fromKg(ex.startKg))+" "+unit+". Go lighter if it feels heavy.</p>"}
+html+='<div class="exvis" style="margin-top:.9rem;flex-direction:column;align-items:stretch;gap:.75rem"><div>'+exDiagram(ex.icon)+'</div><div><div class="small" style="font-weight:800;color:var(--mint)">'+esc(ex.muscle)+(ex.equip==="db"?'<span class="dim" style="font-weight:600"> \u00b7 weights are per dumbbell</span>':"")+'</div><p class="small" style="margin:.25rem 0 0">'+esc(ex.cue)+(ex.note?' <span class="dim">'+esc(ex.note)+"</span>":"")+"</p></div></div>";
+if(last){html+='<p class="small" style="margin-top:.9rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.6rem .8rem">Last session: <strong>'+fmtNum(fromKg(last.weightKg))+" "+unit+" × "+(last.reps!=null?last.reps:"—")+"</strong> <span class='dim'>("+fmtDate(last.date)+")</span></p>"}else{html+='<p class="small dim" style="margin-top:.9rem">First time on this one — suggested start ~'+fmtNum(fromKg(ex.startKg))+" "+unit+(ex.equip==="db"?" per dumbbell":"")+". Go lighter if it feels heavy.</p>"}
 html+='<div style="margin-top:1rem"><div class="small" style="font-weight:800;margin-bottom:.45rem">WORKING SET</div>';
-html+='<div class="bigctl"><button type="button" data-adj="w:-2.5" aria-label="Weight down">−</button><div class="val"><input id="in-w" type="number" inputmode="decimal" step="0.5" min="0" value="'+esc(train.cur.w)+'" aria-label="Working weight in '+unit+'"><span>weight ('+unit+")</span></div><button type=\"button\" data-adj=\"w:2.5\" aria-label=\"Weight up\">+</button></div>";
+html+='<div class="bigctl"><button type="button" data-adj="w:-'+wstep+'" aria-label="Weight down">−</button><div class="val"><input id="in-w" type="number" inputmode="decimal" step="0.5" min="0" value="'+esc(train.cur.w)+'" aria-label="Working weight in '+unit+'"><span>weight ('+unit+(ex.equip==="db"?" · per dumbbell":"")+")</span></div><button type=\"button\" data-adj=\"w:'+wstep+'\" aria-label=\"Weight up\">+</button></div>";
 html+='<div class="bigctl" style="margin-top:.6rem"><button type="button" data-adj="r:-1" aria-label="Reps down">−</button><div class="val"><input id="in-r" type="number" inputmode="numeric" step="1" min="0" value="'+esc(train.cur.r)+'" aria-label="Reps done"><span>reps done</span></div><button type="button" data-adj="r:1" aria-label="Reps up">+</button></div></div>';
-var wnum=parseNum(train.cur.w);var w1=wnum!=null?fmtNum(round25(fromKg(toKg(wnum))*0.5)):null;
 html+='<div style="margin-top:1rem"><div class="small" style="font-weight:800">WARM-UPS <span class="dim" style="font-weight:600">(auto — saved, never counted in progress)</span></div>';
-html+='<div class="wu-row"><span>Warm-up 1 · 50% × 10</span><strong>'+esc(train.cur.w1w)+" "+unit+'</strong></div><div class="wu-row"><span>Warm-up 2 · 75% × 5</span><strong>'+esc(train.cur.w2w)+" "+unit+"</strong></div></div>";
+html+='<div id="wu-box">'+wuRowsHtml(train.cur,unit)+"</div></div>";
 html+='<div class="field" style="margin-top:1rem;max-width:15rem"><label for="w-date">Workout date</label><input type="date" id="w-date" value="'+esc(train.date)+'"></div>';
 var isLast=train.idx===total-1;
 html+='<div class="sticky-cta"><button type="button" class="btn btn-block" id="w-save" style="min-height:58px;font-size:17px">'+(isLast?"Save set & finish ✓":"Save set & continue →")+'</button></div>';
@@ -262,9 +336,9 @@ html+='<p class="small dim" style="margin-top:.7rem;text-align:center">Progress 
 app.innerHTML=html;
 document.getElementById("w-back").addEventListener("click",function(){saveTrain();view={kind:"train"};render();window.scrollTo(0,0)});
 document.getElementById("w-date").addEventListener("change",function(){train.date=this.value||todayStr();saveTrain()});
-function bindInput(id,f){var el=document.getElementById(id);el.addEventListener("input",function(){train.cur[f]=this.value;if(f==="w"){var n=parseNum(this.value);if(n!=null){train.cur.w1w=fmtNum(round25(n*0.5));train.cur.w2w=fmtNum(round25(n*0.75));var rows=app.querySelectorAll(".wu-row strong");if(rows[0])rows[0].textContent=train.cur.w1w+" "+unit;if(rows[1])rows[1].textContent=train.cur.w2w+" "+unit}}saveTrain()})}
+function bindInput(id,f){var el=document.getElementById(id);el.addEventListener("input",function(){train.cur[f]=this.value;if(f==="w"){var n=parseNum(this.value);if(n!=null){applyWarmups(train.cur,ex,this.value);var box=document.getElementById("wu-box");if(box)box.innerHTML=wuRowsHtml(train.cur,unit)}}saveTrain()})}
 bindInput("in-w","w");bindInput("in-r","r");
-var adjs=app.querySelectorAll("[data-adj]");for(var j=0;j<adjs.length;j++){adjs[j].addEventListener("click",function(){var parts=this.getAttribute("data-adj").split(":");var f=parts[0];var d=Number(parts[1]);var cur=parseFloat(train.cur[f])||0;var nv=Math.max(0,Math.round((cur+d)*10)/10);train.cur[f]=String(nv);if(f==="w"){train.cur.w1w=fmtNum(round25(nv*0.5));train.cur.w2w=fmtNum(round25(nv*0.75))}saveTrain();renderWorkout()})}
+var adjs=app.querySelectorAll("[data-adj]");for(var j=0;j<adjs.length;j++){adjs[j].addEventListener("click",function(){var parts=this.getAttribute("data-adj").split(":");var f=parts[0];var d=Number(parts[1]);var cur=parseFloat(train.cur[f])||0;var nv=Math.max(0,Math.round((cur+d)*10)/10);train.cur[f]=String(nv);if(f==="w"){applyWarmups(train.cur,ex,train.cur[f])}saveTrain();renderWorkout()})}
 var ub=document.getElementById("w-undo");if(ub)ub.addEventListener("click",function(){if(train.idx>0){train.idx--;train.cur=JSON.parse(JSON.stringify(train.saved[meta.exercises[train.idx].name]||train.cur));saveTrain();renderWorkout();window.scrollTo(0,0)}});
 document.getElementById("w-save").addEventListener("click",function(){
 if(saveGuard)return;saveGuard=true;this.disabled=true;this.style.opacity=".6";
@@ -283,8 +357,8 @@ var row=train.saved[ex.name];if(!row)return;
 var prevBest=bestWorking(ex.name);
 var ww=parseNum(row.w),wr=parseReps(row.r);
 if(ww!=null&&wr!=null&&wr>=1){entries.push({exercise:ex.name,setType:"working",weightKg:toKg(ww),reps:wr});if(prevBest!=null&&toKg(ww)>prevBest)prs.push({exercise:ex.name,kg:toKg(ww),prev:prevBest});if(prevBest==null&&store.sessions.length>0)prs.push({exercise:ex.name,kg:toKg(ww),prev:null})}
-var w1=parseNum(row.w1w),w1r=parseReps(row.w1r);if(w1!=null||w1r!=null)entries.push({exercise:ex.name,setType:"warmup",weightKg:w1!=null?toKg(w1):null,reps:w1r});
-var w2=parseNum(row.w2w),w2r=parseReps(row.w2r);if(w2!=null||w2r!=null)entries.push({exercise:ex.name,setType:"warmup",weightKg:w2!=null?toKg(w2):null,reps:w2r});
+var w1=parseNum(row.w1w);if(w1!=null)entries.push({exercise:ex.name,setType:"warmup",weightKg:toKg(w1),reps:parseReps(row.w1r)});
+var w2=parseNum(row.w2w);if(w2!=null)entries.push({exercise:ex.name,setType:"warmup",weightKg:toKg(w2),reps:parseReps(row.w2r)});
 });
 if(!entries.length){toast("Fill in at least one exercise first.");return}
 store.sessions.push({id:uid(),day:train.day,date:train.date||todayStr(),entries:entries});
@@ -336,9 +410,9 @@ var bs=app.querySelectorAll("[data-mt]");for(var i=0;i<bs.length;i++){bs[i].addE
 if(moreTab==="history")bindHistory();if(moreTab==="settings")bindSettings();
 }
 function programmeHtml(){
-var h='<section class="card"><h2 style="font-size:17px">Beginner basics</h2><ul class="small" style="margin:.5rem 0 0;padding-left:1.2rem"><li>One main set per exercise, after two warm-ups (50% × 10, then 75% × 5).</li><li>Suggested starting weights are a guide — adjust freely.</li><li>Stop 1–2 reps before you can\u2019t do another. Form first.</li><li>When the top of the rep range feels comfortable, add 2.5 '+store.unit+" next time.</li></ul></section>";
+var h='<section class="card"><h2 style="font-size:17px">Beginner basics</h2><ul class="small" style="margin:.5rem 0 0;padding-left:1.2rem"><li>One main set per exercise, after two warm-ups (about 50% × 10, then about 75% × 5).</li><li>Suggested starting weights are a guide — adjust freely.</li><li>Stop 1–2 reps before you can\u2019t do another. Form first.</li><li>When the top of the rep range feels comfortable, add a small step next time (about 1 '+store.unit+' for dumbbells, 2.5 '+store.unit+" for machines and barbells).</li></ul></section>";
 PROGRAM.forEach(function(d){h+='<section class="card"><div style="display:flex;gap:1rem"><div>'+muscleSvg(d.day)+'</div><div style="flex:1"><h2 style="font-size:17px;color:'+d.color+'">Day '+d.day+" — "+esc(d.name)+'</h2><p class="tiny dim" style="margin:.2rem 0 0">'+esc(d.muscles)+"</p>";
-d.exercises.forEach(function(ex,i){h+='<div style="margin-top:.85rem;display:flex;gap:.7rem"><div>'+exVisual(ex.icon,40)+'</div><div><strong class="small">'+(i+1)+". "+esc(ex.name)+'</strong><span class="tiny dim" style="display:block">1 set · '+esc(ex.target)+" · start ~"+fmtNum(fromKg(ex.startKg))+" "+store.unit+(ex.note?" · "+esc(ex.note):"")+'</span><span class="small dim" style="display:block;margin-top:.15rem">'+esc(ex.cue)+"</span></div></div>"});
+d.exercises.forEach(function(ex,i){h+='<div style="margin-top:.85rem;display:flex;gap:.7rem"><div>'+exVisual(ex.icon,40)+'</div><div><strong class="small">'+(i+1)+". "+esc(ex.name)+'</strong><span class="tiny dim" style="display:block">1 set · '+esc(ex.target)+" · start ~"+fmtNum(fromKg(ex.startKg))+" "+store.unit+(ex.equip==="db"?" per dumbbell":"")+(ex.note?" · "+esc(ex.note):"")+'</span><span class="small dim" style="display:block;margin-top:.15rem">'+esc(ex.cue)+"</span></div></div>"});
 h+="</div></div></section>"});
 return h;
 }
