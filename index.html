@@ -160,30 +160,21 @@
       .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); }
       .chart-wrap { width: 100%; }
       .chart-wrap svg { width: 100%; height: auto; display: block; }
-      .file-label {
-        display: inline-flex; align-items: center; justify-content: center;
-        border-radius: 999px; background: var(--surface-2); color: var(--text);
-        border: 1px solid var(--border); font-weight: 800; font-size: 1rem;
-        padding: 0.7rem 1.4rem; min-height: 3rem; cursor: pointer; width: 100%;
-      }
       a { color: var(--accent); }
-      .stack > * + * { margin-top: 0.75rem; }
     </style>
   </head>
   <body>
     <main id="app" aria-live="polite"></main>
     <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
     <div id="toast" class="toast" hidden></div>
-    <input type="file" id="import-file" accept="application/json,.json" hidden />
 
     <script>
     "use strict";
     // ------------------------------------------------------------------
     // Greta Workout — standalone, no sign-in. Every record lives in this
-    // phone's local storage and stays there between opens. Export /
-    // import in Settings makes a portable backup of everything.
-    // On top of that, an automatic sync layer (below) quietly keeps a
-    // cloud copy up to date — Greta never has to press anything.
+    // phone's local storage and stays there between opens. An automatic
+    // sync layer (below) quietly keeps a cloud copy up to date — Greta
+    // never has to press anything.
     // ------------------------------------------------------------------
 
     // Cloud sync endpoint. Empty = local-only (silent). Wired in by a
@@ -704,9 +695,8 @@
         });
         html += "</section>";
       });
-      html += backupCardHtml();
+      html += '<p class="small dim" style="margin-top:1rem;text-align:center">Your records are backed up automatically.</p>';
       app.innerHTML = html;
-      wireBackup();
       var dels = app.querySelectorAll("[data-del]");
       for (var i = 0; i < dels.length; i++) {
         dels[i].addEventListener("click", function () {
@@ -781,76 +771,6 @@
       app.innerHTML = html;
     }
 
-    // ---------- Backup (shared by History & Settings) ----------
-    function backupCardHtml() {
-      return '<section class="card"><h2>Back up my records</h2>' +
-        '<p class="small" style="margin:0.4rem 0 0">Your records save themselves automatically — you don\u2019t need this. But if you ever want your own copy of the file, or to move your records to another phone yourself, you can save a backup here and restore from it later.</p>' +
-        '<div class="stack" style="margin-top:0.9rem">' +
-        '<button type="button" class="btn btn-block" id="btn-export">Back up my records ⬇️</button>' +
-        '<label class="file-label" for="import-file">Restore from backup ⬆️</label>' +
-        "</div></section>";
-    }
-    function wireBackup() {
-      var btn = document.getElementById("btn-export");
-      if (btn) btn.addEventListener("click", exportBackup);
-    }
-    function exportBackup() {
-      var payload = {
-        app: "greta-workout-web", version: 1, exportedAt: new Date().toISOString(),
-        sessions: store.sessions, nextDay: store.nextDay, unit: store.unit
-      };
-      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "greta-workout-backup-" + todayStr() + ".json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      toast("Backup saved — keep the file somewhere safe. 💾");
-    }
-    document.getElementById("import-file").addEventListener("change", function () {
-      var file = this.files && this.files[0];
-      this.value = "";
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        try {
-          var data = JSON.parse(String(reader.result));
-          if (!data || !Array.isArray(data.sessions)) throw new Error("bad file");
-          var clean = data.sessions.filter(function (s) {
-            return s && typeof s.date === "string" && Array.isArray(s.entries) && s.day >= 1 && s.day <= 3;
-          }).map(function (s) {
-            return {
-              id: typeof s.id === "string" ? s.id : uid(),
-              day: s.day, date: s.date,
-              entries: s.entries.filter(function (e) {
-                return e && typeof e.exercise === "string" && (e.setType === "working" || e.setType === "warmup");
-              }).map(function (e) {
-                return {
-                  exercise: e.exercise, setType: e.setType,
-                  weightKg: typeof e.weightKg === "number" ? e.weightKg : null,
-                  reps: typeof e.reps === "number" ? e.reps : null
-                };
-              })
-            };
-          });
-          store.sessions = clean;
-          if (data.nextDay >= 1 && data.nextDay <= 3) store.nextDay = data.nextDay;
-          if (data.unit === "kg" || data.unit === "lb") store.unit = data.unit;
-          saveStore();
-          draft = null; confirmDeleteId = null;
-          view = { kind: "history" };
-          render();
-          toast("Backup restored — " + clean.length + (clean.length === 1 ? " workout" : " workouts") + " loaded. 🎉");
-        } catch (e) {
-          toast("That file doesn\u2019t look like a Greta Workout backup.");
-        }
-      };
-      reader.readAsText(file);
-    });
-
     // ---------- Settings ----------
     var confirmErase = false;
     function renderSettings() {
@@ -859,15 +779,13 @@
         '<div class="seg" role="group" aria-label="Weight unit">' +
         '<button type="button" id="unit-kg" aria-pressed="' + (store.unit === "kg") + '">Kilograms (kg)</button>' +
         '<button type="button" id="unit-lb" aria-pressed="' + (store.unit === "lb") + '">Pounds (lb)</button></div></section>';
-      html += backupCardHtml();
       html += '<section class="card"><h2>About your records</h2>' + syncStatusHtml() +
-        '<p class="small" style="margin:0.4rem 0 0">Your records are saved on this phone as you go — no account, no sign-in. When sync is on, a copy is also kept safe automatically in the background; you never need to press anything. You currently have <strong>' + store.sessions.length + (store.sessions.length === 1 ? " workout" : " workouts") + "</strong> saved. The backup buttons above are an extra safety net, just in case.</p></section>";
+        '<p class="small" style="margin:0.4rem 0 0">Your records are saved on this phone as you go — no account, no sign-in. When sync is on, a copy is also kept safe automatically in the background; you never need to press anything. You currently have <strong>' + store.sessions.length + (store.sessions.length === 1 ? " workout" : " workouts") + "</strong> saved.</p></section>";
       html += '<section class="card"><h2>Start over</h2>' +
-        '<p class="small" style="margin:0.4rem 0 0.8rem">Erase every saved workout from this phone. This can\u2019t be undone — back up first if you might want them back.</p>' +
+        '<p class="small" style="margin:0.4rem 0 0.8rem">Erase every saved workout from this phone. This can\u2019t be undone.</p>' +
         '<button type="button" class="btn ' + (confirmErase ? "btn-danger" : "btn-secondary") + ' btn-block" id="btn-erase">' +
         (confirmErase ? "Tap again to erase everything" : "Erase all my records") + "</button></section>";
       app.innerHTML = html;
-      wireBackup();
       document.getElementById("unit-kg").addEventListener("click", function () { store.unit = "kg"; saveStore(); render(); });
       document.getElementById("unit-lb").addEventListener("click", function () { store.unit = "lb"; saveStore(); render(); });
       document.getElementById("btn-erase").addEventListener("click", function () {
