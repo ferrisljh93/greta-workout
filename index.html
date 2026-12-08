@@ -90,20 +90,20 @@ var PROGRAM=[
 {name:"Leg press",target:"8–15 reps",startKg:40,icon:"press",equip:"machine",muscle:"Quads & glutes",cue:"Feet shoulder-width on the platform, knees tracking over your toes. Lower to about 90°, then push through your whole foot — don’t lock your knees hard at the top."},
 {name:"Leg press calf raise",target:"12–20 reps",startKg:40,icon:"calf",equip:"machine",muscle:"Calves",cue:"Sit in the leg press with the balls of your feet on the bottom edge of the plate, legs straight. Only your ankles move — let your heels drop for a full stretch, then press through your toes as high as you can."},
 {name:"Standing cable crunch",target:"10–15 reps",startKg:10,icon:"crunch",equip:"machine",muscle:"Abs",note:"Do last, after the leg press",cue:"Stand with your back to the cable, rope held behind your head in both hands. Curl your spine — ribs toward pelvis — while your hips stay still; don’t hinge or sit back. Uncurl slowly to stand tall again."}]},
-{day:2,name:"Chest & Back",color:"var(--day2)",muscles:"Chest · Back · Lats",exercises:[
-{name:"Pec deck",target:"6–10 reps",startKg:10,icon:"fly",equip:"machine",muscle:"Chest",cue:"Forearms resting on the pads, soft elbow bend, shoulders down and back. Bring the pads together in a wide hugging arc, squeeze for a second, return slowly."},
-{name:"Smith machine incline press",target:"6–10 reps",startKg:10,icon:"incline",equip:"machine",muscle:"Upper chest",cue:"Smith machine fixes the bar path for you. Lower to upper-chest height with control, press up."},
-{name:"Close-grip, palms-up pulldown",target:"6–10 reps",startKg:15,icon:"pulldown",equip:"machine",muscle:"Lats & biceps",cue:"Palms facing you, hands inside shoulder width. Pull to upper chest, elbows driving down — no swinging."},
-{name:"Machine row",target:"6–10 reps",startKg:15,icon:"row",equip:"machine",muscle:"Mid-back",cue:"Sit tall with your chest against the pad if one is fitted, arms stretched forward holding the handles. Pull the handles in to your torso, elbows travelling back, and squeeze your shoulder blades. Let the handles return slowly."}]},
-{day:3,name:"Shoulders & Arms",color:"var(--day3)",muscles:"Shoulders · Biceps · Triceps",exercises:[
+{day:2,name:"Shoulders & Arms",color:"var(--day3)",muscles:"Shoulders · Biceps · Triceps",exercises:[
 {name:"Machine shoulder press",target:"6–10 reps",startKg:10,icon:"ohp",equip:"machine",muscle:"Shoulders",cue:"Sit with your back supported and the handles at shoulder height. Press up until your arms are nearly straight, then lower slowly back to shoulder height."},
 {name:"Dumbbell lateral raise",target:"8–12 reps",startKg:2,icon:"lateral",equip:"db",muscle:"Side shoulders",cue:"Soft elbow bend. Raise to shoulder height only, leading with elbows, lower slowly — no swinging."},
 {name:"Cable curl",target:"6–10 reps",startKg:10,icon:"curl",equip:"machine",muscle:"Biceps",cue:"Stand facing a low cable pulley, holding the bar with elbows pinned to your sides. Curl the bar up without swinging, then lower it slowly all the way back down."},
-{name:"Cable triceps pushdown",target:"6–10 reps",startKg:10,icon:"dip",equip:"machine",muscle:"Triceps",cue:"Stand facing the cable, elbows pinned to your sides the whole time. Start holding the bar or rope at chest height with forearms up, then push down until your arms are straight. Let it rise back to chest height slowly — only your forearms move."}]}
+{name:"Cable triceps pushdown",target:"6–10 reps",startKg:10,icon:"dip",equip:"machine",muscle:"Triceps",cue:"Stand facing the cable, elbows pinned to your sides the whole time. Start holding the bar or rope at chest height with forearms up, then push down until your arms are straight. Let it rise back to chest height slowly — only your forearms move."}]},
+{day:3,name:"Chest & Back",color:"var(--day2)",muscles:"Chest · Back · Lats",exercises:[
+{name:"Pec deck",target:"6–10 reps",startKg:10,icon:"fly",equip:"machine",muscle:"Chest",cue:"Forearms resting on the pads, soft elbow bend, shoulders down and back. Bring the pads together in a wide hugging arc, squeeze for a second, return slowly."},
+{name:"Smith machine incline press",target:"6–10 reps",startKg:10,icon:"incline",equip:"machine",muscle:"Upper chest",cue:"Smith machine fixes the bar path for you. Lower to upper-chest height with control, press up."},
+{name:"Close-grip, palms-up pulldown",target:"6–10 reps",startKg:15,icon:"pulldown",equip:"machine",muscle:"Lats & biceps",cue:"Palms facing you, hands inside shoulder width. Pull to upper chest, elbows driving down — no swinging."},
+{name:"Machine row",target:"6–10 reps",startKg:15,icon:"row",equip:"machine",muscle:"Mid-back",cue:"Sit tall with your chest against the pad if one is fitted, arms stretched forward holding the handles. Pull the handles in to your torso, elbows travelling back, and squeeze your shoulder blades. Let the handles return slowly."}]}
 ];
-var STORE_KEY="greta-workout-web-v1";var DRAFT_KEY="greta-workout-draft-v3";var LB_PER_KG=2.20462;
-function defaultStore(){return{version:1,sessions:[],nextDay:1,unit:"kg",hintDismissed:false,updatedAt:"1970-01-01T00:00:00.000Z"}}
-function loadStore(){try{var raw=localStorage.getItem(STORE_KEY);if(!raw)return defaultStore();var s=JSON.parse(raw);if(!s||!Array.isArray(s.sessions))return defaultStore();if(!s.nextDay||s.nextDay<1||s.nextDay>3)s.nextDay=1;if(s.unit!=="lb")s.unit="kg";if(typeof s.updatedAt!=="string")s.updatedAt="1970-01-01T00:00:00.000Z";return s}catch(e){return defaultStore()}}
+var STORE_KEY="greta-workout-web-v1";var DRAFT_KEY="greta-workout-draft-v4";var LB_PER_KG=2.20462;
+function defaultStore(){return{version:1,splitV:2,sessions:[],nextDay:1,unit:"kg",hintDismissed:false,updatedAt:"1970-01-01T00:00:00.000Z"}}
+function loadStore(){try{var raw=localStorage.getItem(STORE_KEY);if(!raw)return defaultStore();var s=JSON.parse(raw);if(!s||!Array.isArray(s.sessions))return defaultStore();if(!s.nextDay||s.nextDay<1||s.nextDay>3)s.nextDay=1;if(s.unit!=="lb")s.unit="kg";if(s.splitV!==2){s.sessions.forEach(function(x){if(x.day===2)x.day=3;else if(x.day===3)x.day=2});if(s.nextDay===2)s.nextDay=3;else if(s.nextDay===3)s.nextDay=2;s.splitV=2;try{localStorage.setItem(STORE_KEY,JSON.stringify(s))}catch(e){}}if(typeof s.updatedAt!=="string")s.updatedAt="1970-01-01T00:00:00.000Z";return s}catch(e){return defaultStore()}}
 var store=loadStore();
 function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store))}catch(e){}}
 function saveStore(){store.updatedAt=new Date().toISOString();persist();schedulePush()}
@@ -115,8 +115,8 @@ function syncLabel(){if(!syncActive())return"";return syncState==="synced"?"● 
 function syncStatusHtml(){var l=syncLabel();if(!l)return"";return '<p class="small" style="margin:.5rem 0 0;color:var(--ok);font-weight:700">'+l+"</p>"}
 function syncDetail(){if(!syncActive())return "Saved on this phone.";if(syncState==="synced")return "All sets synced ✓ — backed up to the shared workout log.";if(syncState==="offline")return "Saved on this phone — the backup didn't go through yet. It will retry automatically when the connection allows.";return "Saved on this phone — backing up now…"}
 function setSyncState(s){syncState=s;var l=syncLabel();var els=document.querySelectorAll(".sync-status");for(var i=0;i<els.length;i++)els[i].textContent=l;var d=syncDetail();var ds=document.querySelectorAll(".sync-detail");for(var j=0;j<ds.length;j++)ds[j].textContent=d}
-function toSnapshot(){var sessions=[],entries=[];store.sessions.forEach(function(s){sessions.push({id:s.id,date:s.date,day:s.day});s.entries.forEach(function(e){entries.push({sessionId:s.id,date:s.date,day:s.day,exercise:e.exercise,type:e.setType==="warmup"?"Warm-up":"Working",weightKg:e.weightKg,reps:e.reps})})});return{version:1,updatedAt:store.updatedAt,sessions:sessions,entries:entries,settings:{nextDay:store.nextDay,unit:store.unit,hintDismissed:!!store.hintDismissed}}}
-function fromSnapshot(snap){var bySession={};(snap.entries||[]).forEach(function(e){if(!e||typeof e.exercise!=="string")return;(bySession[e.sessionId]=bySession[e.sessionId]||[]).push({exercise:e.exercise,setType:e.type==="Warm-up"?"warmup":"working",weightKg:typeof e.weightKg==="number"?e.weightKg:null,reps:typeof e.reps==="number"?e.reps:null})});var sessions=(snap.sessions||[]).filter(function(s){return s&&typeof s.id==="string"&&typeof s.date==="string"&&s.day>=1&&s.day<=3}).map(function(s){return{id:s.id,date:s.date,day:s.day,entries:bySession[s.id]||[]}});var st=snap.settings||{};return{version:1,sessions:sessions,nextDay:st.nextDay>=1&&st.nextDay<=3?st.nextDay:1,unit:st.unit==="lb"?"lb":"kg",hintDismissed:!!st.hintDismissed,updatedAt:typeof snap.updatedAt==="string"?snap.updatedAt:new Date().toISOString()}}
+function toSnapshot(){var sessions=[],entries=[];store.sessions.forEach(function(s){sessions.push({id:s.id,date:s.date,day:s.day});s.entries.forEach(function(e){entries.push({sessionId:s.id,date:s.date,day:s.day,exercise:e.exercise,type:e.setType==="warmup"?"Warm-up":"Working",weightKg:e.weightKg,reps:e.reps})})});return{version:1,updatedAt:store.updatedAt,sessions:sessions,entries:entries,settings:{nextDay:store.nextDay,unit:store.unit,hintDismissed:!!store.hintDismissed,splitV:2}}}
+function fromSnapshot(snap){var bySession={};(snap.entries||[]).forEach(function(e){if(!e||typeof e.exercise!=="string")return;(bySession[e.sessionId]=bySession[e.sessionId]||[]).push({exercise:e.exercise,setType:e.type==="Warm-up"?"warmup":"working",weightKg:typeof e.weightKg==="number"?e.weightKg:null,reps:typeof e.reps==="number"?e.reps:null})});var sessions=(snap.sessions||[]).filter(function(s){return s&&typeof s.id==="string"&&typeof s.date==="string"&&s.day>=1&&s.day<=3}).map(function(s){return{id:s.id,date:s.date,day:s.day,entries:bySession[s.id]||[]}});var st=snap.settings||{};if(st.splitV!==2){sessions.forEach(function(x){if(x.day===2)x.day=3;else if(x.day===3)x.day=2});if(st.nextDay===2)st.nextDay=3;else if(st.nextDay===3)st.nextDay=2}return{version:1,splitV:2,sessions:sessions,nextDay:st.nextDay>=1&&st.nextDay<=3?st.nextDay:1,unit:st.unit==="lb"?"lb":"kg",hintDismissed:!!st.hintDismissed,updatedAt:typeof snap.updatedAt==="string"?snap.updatedAt:new Date().toISOString()}}
 var pushTimer=null;var pushRetries=0;
 var PUSHED_KEY="greta-workout-pushed-for";var PENDING_KEY="greta-workout-push-pending";
 function markPending(){try{localStorage.setItem(PENDING_KEY,"1")}catch(e){}}
@@ -149,6 +149,20 @@ var h='<div class="wu-row"><span>Warm-up 1 \u00b7 \u224850% \u00d7 10</span><str
 if(cur.w2w)h+='<div class="wu-row"><span>Warm-up 2 \u00b7 \u224875% \u00d7 5</span><strong>'+esc(cur.w2w)+" "+unit+"</strong></div>";
 return h;
 }
+/* ---------- Mentzer rest system (mirrors the Mentzer APK) ---------- */
+var REST_KEY="greta-workout-rest-v1";
+function restPrefs(){var p={secs:300,auto:false,hours:72};try{var r=JSON.parse(localStorage.getItem(REST_KEY)||"null");if(r){if([240,300,360].indexOf(r.secs)>=0)p.secs=r.secs;p.auto=!!r.auto;if(r.hours===96||r.hours===72)p.hours=r.hours}}catch(e){}return p}
+function saveRestPrefs(p){try{localStorage.setItem(REST_KEY,JSON.stringify(p))}catch(e){}}
+var restState={endAt:0,running:false,tick:null,autoPending:false};
+function restClockText(ms){var s=Math.max(0,Math.ceil(ms/1000));var m=Math.floor(s/60);var ss=s%60;return m+":"+(ss<10?"0":"")+ss}
+function startRest(){var p=restPrefs();restState.endAt=Date.now()+p.secs*1000;restState.running=true;if(restState.tick)clearInterval(restState.tick);restState.tick=setInterval(restTickFn,250);restTickFn()}
+function stopRest(){restState.running=false;restState.endAt=0;if(restState.tick){clearInterval(restState.tick);restState.tick=null}}
+function restTickFn(){if(!restState.running)return;var clock=document.getElementById("rest-clock");var st=document.getElementById("rest-status");var left=restState.endAt-Date.now();if(left<=0){stopRest();if(clock)clock.textContent="0:00";if(st)st.textContent="Rest over \u2014 on to the next exercise \ud83d\udcaa";if(window.navigator&&navigator.vibrate){try{navigator.vibrate(450)}catch(e){}}toast("Rest over \ud83d\udcaa");return}if(clock)clock.textContent=restClockText(left);if(st)st.textContent="Resting\u2026 next exercise when the timer ends."}
+function restCardHtml(){var p=restPrefs();var h='<section class="card" style="margin-top:1rem"><div class="small" style="font-weight:800">\u23f1 REST TIMER <span class="dim" style="font-weight:600">(Mentzer \u00b7 between exercises)</span></div>';h+='<div id="rest-clock" style="font-size:40px;font-weight:800;text-align:center;margin:.5rem 0 .1rem">'+(restState.running?restClockText(restState.endAt-Date.now()):restClockText(p.secs*1000))+'</div>';h+='<p class="small dim" id="rest-status" style="text-align:center;margin:0 0 .7rem">'+(restState.running?"Resting\u2026 next exercise when the timer ends.":"Rest 4\u20136 minutes between exercises \u2014 pick your rest, then start.")+'</p>';h+='<div class="seg" role="group" aria-label="Rest length">';[240,300,360].forEach(function(s){h+='<button type="button" data-rest-preset="'+s+'" aria-pressed="'+(p.secs===s)+'">'+(s/60)+' min</button>'});h+='</div>';h+='<button type="button" class="btn btn-block" id="rest-start" style="margin-top:.7rem;min-height:52px">'+(restState.running?"Restart rest timer":"Start rest timer")+'</button>';h+='<button type="button" class="btn btn-secondary btn-block" id="rest-auto" style="margin-top:.6rem">Auto-start rest on next exercise: '+(p.auto?"ON":"OFF")+'</button></section>';return h}
+function bindRestCard(){var start=document.getElementById("rest-start");if(!start)return;start.addEventListener("click",function(){startRest();renderWorkout()});var auto=document.getElementById("rest-auto");if(auto)auto.addEventListener("click",function(){var p=restPrefs();p.auto=!p.auto;saveRestPrefs(p);renderWorkout()});var ps=app.querySelectorAll("[data-rest-preset]");for(var i=0;i<ps.length;i++){ps[i].addEventListener("click",function(){var p=restPrefs();p.secs=Number(this.getAttribute("data-rest-preset"));saveRestPrefs(p);if(restState.running)startRest();renderWorkout()})}}
+function lastSessionOverall(){if(!store.sessions.length)return null;var ss=store.sessions.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});return ss[ss.length-1]}
+function restHomeHtml(){var p=restPrefs();var last=lastSessionOverall();var h='<section class="card"><h2 style="font-size:17px">\ud83d\ude34 Mentzer rest \u2014 between workouts</h2>';if(!last){h+='<p class="small" style="margin:.4rem 0 0">Mentzer trains hard, then rests properly: the standard rest between workouts is <strong>72 hours</strong>. Your countdown starts after your first logged workout.</p>'}else{var ready=new Date(last.date+"T12:00:00");ready.setHours(ready.getHours()+p.hours);var now=new Date();if(now>=ready){h+='<p class="small" style="margin:.4rem 0 0">Last workout '+fmtDate(last.date)+' \u2014 your '+p.hours+'h rest is complete. You are rested and ready \ud83d\udcaa</p>'}else{var hrs=Math.ceil((ready-now)/3600000);h+='<p class="small" style="margin:.4rem 0 0">Last workout '+fmtDate(last.date)+'. With '+p.hours+'h rest you are ready from <strong>'+ready.toLocaleDateString("en-SG",{weekday:"short",day:"numeric",month:"short"})+'</strong> (about '+hrs+'h to go). Training sooner is fine if you feel fully recovered \u2014 the plan is a guide, not a rule.</p>'}}h+='<div class="seg" role="group" aria-label="Rest between workouts" style="margin-top:.7rem"><button type="button" data-rest-hours="72" aria-pressed="'+(p.hours===72)+'">72 hours</button><button type="button" data-rest-hours="96" aria-pressed="'+(p.hours===96)+'">96 hours</button></div>';h+='<p class="small dim" style="margin:.6rem 0 0">Take <strong>96 hours</strong> if any of these fit: your weights or reps dropped vs last time on the same day \u00b7 soreness 4\u20135 out of 5 \u00b7 sleep under 6 hours or very poor \u00b7 energy very low (1\u20132 out of 5). Otherwise 72 hours. General fitness guidance only \u2014 not medical advice.</p></section>';return h}
+function bindRestHours(){var bs=app.querySelectorAll("[data-rest-hours]");for(var i=0;i<bs.length;i++){bs[i].addEventListener("click",function(){var p=restPrefs();p.hours=Number(this.getAttribute("data-rest-hours"));saveRestPrefs(p);render()})}}
 function fmtNum(n){var r=Math.round(n*10)/10;return Number.isInteger(r)?String(r):r.toFixed(1)}
 function fromKg(kg){return store.unit==="kg"?kg:kg*LB_PER_KG}
 function toKg(v){var kg=store.unit==="kg"?v:v/LB_PER_KG;return Math.round(kg*100)/100}
@@ -243,13 +257,13 @@ return '<svg viewBox="0 0 320 200" style="width:100%;height:auto;display:block;m
 }
 
 function muscleSvg(day){
-var hi={1:["quads","glutes","calves","abs"],2:["chest","back","lats"],3:["delts","biceps","triceps"]}[day];
+var hi={1:["quads","glutes","calves","abs"],2:["delts","biceps","triceps"],3:["chest","back","lats"]}[day];
 function col(id){return hi.indexOf(id)>=0?"#8CE8BF":"#2A3345"}
 return '<svg width="86" height="150" viewBox="0 0 86 150" role="img" aria-label="Muscles trained">'+
 '<circle cx="43" cy="12" r="9" fill="#2A3345"/>'+
-'<rect x="30" y="24" width="26" height="26" rx="8" fill="'+col(day===2?"chest":"delts")+'"/>'+
-'<rect x="16" y="26" width="10" height="30" rx="5" fill="'+col(day===3?"biceps":"x")+'"/>'+
-'<rect x="60" y="26" width="10" height="30" rx="5" fill="'+col(day===3?"triceps":"x")+'"/>'+
+'<rect x="30" y="24" width="26" height="26" rx="8" fill="'+col(day===3?"chest":"delts")+'"/>'+
+'<rect x="16" y="26" width="10" height="30" rx="5" fill="'+col(day===2?"biceps":"x")+'"/>'+
+'<rect x="60" y="26" width="10" height="30" rx="5" fill="'+col(day===2?"triceps":"x")+'"/>'+
 '<rect x="31" y="52" width="24" height="20" rx="6" fill="'+col(day===1?"abs":"back")+'"/>'+
 '<rect x="28" y="74" width="12" height="36" rx="6" fill="'+col(day===1?"quads":"x")+'"/>'+
 '<rect x="46" y="74" width="12" height="36" rx="6" fill="'+col(day===1?"quads":"x")+'"/>'+
@@ -279,14 +293,14 @@ html+="</div></div></div></section>";
 var heroCls=next.day===1?"hero":next.day===2?"hero hero2":"hero hero3";
 html+='<section class="'+heroCls+'"><span class="tiny" style="font-weight:800;letter-spacing:.06em;color:'+next.color+'">UP NEXT</span><h2 style="font-size:26px;margin-top:.3rem">Day '+next.day+" — "+esc(next.name)+'</h2><p class="small dim" style="margin:.3rem 0 0">'+esc(next.muscles)+"</p>";
 var lastNext=lastSessionForDay(next.day);html+='<p class="small" style="margin:.4rem 0 1rem">'+(lastNext?"Last done "+fmtDate(lastNext.date):"Not done yet — a great place to start.")+'</p><button type="button" class="btn btn-block" data-start="'+next.day+'" style="min-height:56px;font-size:17px">Start workout →</button></section>';
-if(store.sessions.length===0){html+='<section class="card"><h2 style="font-size:17px">Welcome — starting fresh 🌱</h2><p class="small" style="margin:.5rem 0 0">Every exercise shows a light <strong>suggested starting weight</strong> you can adjust. For your first weeks, stop each set <strong>1–2 reps before</strong> you really have to push — good form beats heavy weights.</p></section>'}
+html+=restHomeHtml();if(store.sessions.length===0){html+='<section class="card"><h2 style="font-size:17px">Welcome — starting fresh 🌱</h2><p class="small" style="margin:.5rem 0 0">Every exercise shows a light <strong>suggested starting weight</strong> you can adjust. For your first weeks, stop each set <strong>1–2 reps before</strong> you really have to push — good form beats heavy weights.</p></section>'}
 html+='<h2 style="margin-top:1.5rem;font-size:18px">Your programme</h2>';
 PROGRAM.forEach(function(d){var doneWk=sessionsThisWeek().some(function(s){return s.day===d.day});var isNext=d.day===store.nextDay;var status=doneWk?'<span class="status-pill" style="background:var(--mint-dark);color:var(--mint)">✓ Done this week</span>':isNext?'<span class="status-pill" style="background:var(--lav-dark);color:var(--lav)">Up next</span>':'<span class="status-pill" style="background:var(--surface2);color:var(--dim)">Upcoming</span>';
 html+='<section class="card" style="margin-top:.7rem;padding:.9rem 1rem"><div style="display:flex;gap:.9rem;align-items:center"><div>'+muscleSvg(d.day)+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap"><strong style="font-size:16.5px">Day '+d.day+" — "+esc(d.name)+"</strong>"+status+'</div><div class="small dim" style="margin-top:.2rem">'+esc(d.muscles)+'</div><div class="tiny dim">'+(lastSessionForDay(d.day)?"Last done "+fmtDate(lastSessionForDay(d.day).date):"Not done yet")+'</div></div><button type="button" class="btn btn-secondary" data-start="'+d.day+'" style="min-height:48px;padding:.5rem 1rem">Start</button></div></section>'});
-html+='<p class="small dim" style="margin-top:1.1rem">Rest as long as you need between days — the rotation picks up where you left off.</p>';
+html+='<p class="small dim" style="margin-top:1.1rem">Rest days are part of the plan — Mentzer rests about 72 hours between workouts, and the rotation picks up where you left off.</p>';
 app.innerHTML=html;
 var close=document.getElementById("hint-close");if(close)close.addEventListener("click",function(){store.hintDismissed=true;saveStore();render()});
-bindStarts();
+bindStarts();bindRestHours();
 }
 function bindStarts(){var st=app.querySelectorAll("[data-start]");for(var i=0;i<st.length;i++){st[i].addEventListener("click",function(){startWorkout(Number(this.getAttribute("data-start")))} )}}
 /* ---------- Train: single-exercise logging with persistent state ---------- */
@@ -311,7 +325,7 @@ if(train){var meta=dayMeta(train.day);var doneCount=Object.keys(train.saved).len
 PROGRAM.forEach(function(d){html+='<section class="card"><div style="display:flex;gap:.9rem;align-items:center"><div>'+muscleSvg(d.day)+'</div><div style="flex:1"><strong style="font-size:17px">Day '+d.day+" — "+esc(d.name)+'</strong><div class="small dim">'+esc(d.muscles)+'</div><div class="tiny dim">'+d.exercises.length+' exercises · 1 main set each</div></div></div><button type="button" class="btn btn-block" data-start="'+d.day+'" style="margin-top:.8rem">Start Day '+d.day+'</button></section>'});
 app.innerHTML=html;bindStarts();
 var rb=document.getElementById("resume-btn");if(rb)rb.addEventListener("click",function(){view={kind:"workout"};render();window.scrollTo(0,0)});
-var db=document.getElementById("discard-btn");if(db)db.addEventListener("click",function(){train=null;saveTrain();render();toast("Workout discarded.")});
+var db=document.getElementById("discard-btn");if(db)db.addEventListener("click",function(){stopRest();train=null;saveTrain();render();toast("Workout discarded.")});
 }
 function renderWorkout(){
 if(!train){view={kind:"train"};renderTrainHome();return}
@@ -328,7 +342,7 @@ html+='<div class="bigctl"><button type="button" data-adj="w:-'+wstep+'" aria-la
 html+='<div class="bigctl" style="margin-top:.6rem"><button type="button" data-adj="r:-1" aria-label="Reps down">−</button><div class="val"><input id="in-r" type="number" inputmode="numeric" step="1" min="0" value="'+esc(train.cur.r)+'" aria-label="Reps done"><span>reps done</span></div><button type="button" data-adj="r:1" aria-label="Reps up">+</button></div></div>';
 html+='<div style="margin-top:1rem"><div class="small" style="font-weight:800">WARM-UPS <span class="dim" style="font-weight:600">(auto — saved, never counted in progress)</span></div>';
 html+='<div id="wu-box">'+wuRowsHtml(train.cur,unit)+"</div></div>";
-html+='<div class="field" style="margin-top:1rem;max-width:15rem"><label for="w-date">Workout date</label><input type="date" id="w-date" value="'+esc(train.date)+'"></div>';
+html+=restCardHtml();html+='<div class="field" style="margin-top:1rem;max-width:15rem"><label for="w-date">Workout date</label><input type="date" id="w-date" value="'+esc(train.date)+'"></div>';
 var isLast=train.idx===total-1;
 html+='<div class="sticky-cta"><button type="button" class="btn btn-block" id="w-save" style="min-height:58px;font-size:17px">'+(isLast?"Save set & finish ✓":"Save set & continue →")+'</button></div>';
 if(train.idx>0||Object.keys(train.saved).length){html+='<button type="button" class="btn btn-secondary btn-block" id="w-undo" style="margin-top:.6rem">← Back to previous exercise</button>'}
@@ -340,17 +354,19 @@ function bindInput(id,f){var el=document.getElementById(id);el.addEventListener(
 bindInput("in-w","w");bindInput("in-r","r");
 var adjs=app.querySelectorAll("[data-adj]");for(var j=0;j<adjs.length;j++){adjs[j].addEventListener("click",function(){var parts=this.getAttribute("data-adj").split(":");var f=parts[0];var d=Number(parts[1]);var cur=parseFloat(train.cur[f])||0;var nv=Math.max(0,Math.round((cur+d)*10)/10);train.cur[f]=String(nv);if(f==="w"){applyWarmups(train.cur,ex,train.cur[f])}saveTrain();renderWorkout()})}
 var ub=document.getElementById("w-undo");if(ub)ub.addEventListener("click",function(){if(train.idx>0){train.idx--;train.cur=JSON.parse(JSON.stringify(train.saved[meta.exercises[train.idx].name]||train.cur));saveTrain();renderWorkout();window.scrollTo(0,0)}});
+bindRestCard();if(restState.autoPending){restState.autoPending=false;startRest()}
 document.getElementById("w-save").addEventListener("click",function(){
 if(saveGuard)return;saveGuard=true;this.disabled=true;this.style.opacity=".6";
 var ww=parseNum(train.cur.w),wr=parseReps(train.cur.r);
 if(ww==null||wr==null||wr<1){saveGuard=false;this.disabled=false;this.style.opacity="";toast(ww==null?"Add the weight for this set first 💪":"Add the reps you did for this set 💪");var miss=document.getElementById(ww==null?"in-w":"in-r");if(miss)miss.focus();return}
 train.saved[ex.name]=JSON.parse(JSON.stringify(train.cur));
-if(train.idx<total-1){train.idx++;prepCurrent();saveTrain();renderWorkout();window.scrollTo(0,0);toast("Saved — next exercise 💪");setTimeout(function(){saveGuard=false},700)}
+if(train.idx<total-1){train.idx++;prepCurrent();if(restPrefs().auto)restState.autoPending=true;saveTrain();renderWorkout();window.scrollTo(0,0);toast("Saved — next exercise 💪");setTimeout(function(){saveGuard=false},700)}
 else{finishWorkout()}
 });
 }
 var lastCompletion=null;
 function finishWorkout(){
+stopRest();
 var meta=dayMeta(train.day);var entries=[];var prs=[];
 meta.exercises.forEach(function(ex){
 var row=train.saved[ex.name];if(!row)return;
@@ -378,7 +394,7 @@ app.innerHTML=html;document.getElementById("done-home").addEventListener("click"
 }
 /* ---------- Progress ---------- */
 function chartSvg(day){var meta=dayMeta(day);var data=sessionsForDay(day).map(function(s){return{date:s.date,vol:sessionVolume(s)}}).filter(function(p){return p.vol>0});if(!data.length){return '<p class="dim small" style="margin:.6rem 0 0">No '+esc(meta.name)+" workouts logged yet.</p>"}
-var W=340,H=170,base=140,top=24;var max=0;data.forEach(function(p){if(p.vol>max)max=p.vol});var slot=W/data.length;var bw=Math.min(44,slot*0.55);var hex=day===1?"#8CE8BF":day===2?"#B6A4FA":"#F4BE70";var parts=['<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="#F4F6FA" stroke-opacity="0.2"/>'];
+var W=340,H=170,base=140,top=24;var max=0;data.forEach(function(p){if(p.vol>max)max=p.vol});var slot=W/data.length;var bw=Math.min(44,slot*0.55);var hex=day===1?"#8CE8BF":day===2?"#F4BE70":"#B6A4FA";var parts=['<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="#F4F6FA" stroke-opacity="0.2"/>'];
 data.forEach(function(p,i){var h=Math.max(3,(p.vol/max)*(base-top));var x=slot*i+(slot-bw)/2;var y=base-h;parts.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="5" fill="'+hex+'"/>');parts.push('<text x="'+(slot*i+slot/2).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F4F6FA">'+Math.round(fromKg(p.vol)).toLocaleString("en-SG")+"</text>");var d=new Date(p.date+"T12:00:00");parts.push('<text x="'+(slot*i+slot/2).toFixed(1)+'" y="'+(base+16)+'" text-anchor="middle" font-size="10" fill="#9AA6B8">'+esc(d.toLocaleDateString("en-SG",{day:"numeric",month:"short"}))+"</text>")});
 return '<div class="chart-wrap"><svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Bar chart of Day '+day+' volume">'+parts.join("")+"</svg></div>"}
 function renderProgress(){
@@ -410,7 +426,7 @@ var bs=app.querySelectorAll("[data-mt]");for(var i=0;i<bs.length;i++){bs[i].addE
 if(moreTab==="history")bindHistory();if(moreTab==="settings")bindSettings();
 }
 function programmeHtml(){
-var h='<section class="card"><h2 style="font-size:17px">Beginner basics</h2><ul class="small" style="margin:.5rem 0 0;padding-left:1.2rem"><li>One main set per exercise, after two warm-ups (about 50% × 10, then about 75% × 5).</li><li>Suggested starting weights are a guide — adjust freely.</li><li>Stop 1–2 reps before you can\u2019t do another. Form first.</li><li>When the top of the rep range feels comfortable, add a small step next time (about 1 '+store.unit+' for dumbbells, 2.5 '+store.unit+" for machines and barbells).</li></ul></section>";
+var h='<section class="card"><h2 style="font-size:17px">Beginner basics</h2><ul class="small" style="margin:.5rem 0 0;padding-left:1.2rem"><li>One main set per exercise, after two warm-ups (about 50% × 10, then about 75% × 5).</li><li>Rest 4–6 minutes between exercises — there is a rest timer on every workout screen. Between workouts, rest about 72 hours (96 if you are very sore, slept badly, or your weights dropped).</li><li>Suggested starting weights are a guide — adjust freely.</li><li>Stop 1–2 reps before you can\u2019t do another. Form first.</li><li>When the top of the rep range feels comfortable, add a small step next time (about 1 '+store.unit+' for dumbbells, 2.5 '+store.unit+" for machines and barbells).</li></ul></section>";
 PROGRAM.forEach(function(d){h+='<section class="card"><div style="display:flex;gap:1rem"><div>'+muscleSvg(d.day)+'</div><div style="flex:1"><h2 style="font-size:17px;color:'+d.color+'">Day '+d.day+" — "+esc(d.name)+'</h2><p class="tiny dim" style="margin:.2rem 0 0">'+esc(d.muscles)+"</p>";
 d.exercises.forEach(function(ex,i){h+='<div style="margin-top:.85rem;display:flex;gap:.7rem"><div>'+exVisual(ex.icon,40)+'</div><div><strong class="small">'+(i+1)+". "+esc(ex.name)+'</strong><span class="tiny dim" style="display:block">1 set · '+esc(ex.target)+" · start ~"+fmtNum(fromKg(ex.startKg))+" "+store.unit+(ex.equip==="db"?" per dumbbell":"")+(ex.note?" · "+esc(ex.note):"")+'</span><span class="small dim" style="display:block;margin-top:.15rem">'+esc(ex.cue)+"</span></div></div>"});
 h+="</div></div></section>"});
