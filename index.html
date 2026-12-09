@@ -2257,6 +2257,27 @@
     }
   }
 
+  // Defensive (added 2026-12-10): save + read-back verification.
+  // Returns false if the write failed OR the stored value does not
+  // contain the sessions we just wrote (silent write drops).
+  function saveStateVerified(nextState) {
+    const ok = saveState(nextState);
+    if (!ok) return false;
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && Array.isArray(parsed.sessions) &&
+        parsed.sessions.length === nextState.sessions.length);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function warnSaveFailed() {
+    showStorageBanner('Your workout could NOT be saved on this device \u2014 storage is blocked or full. Do not rely on it being kept. Open Settings and use Export to back up your data.');
+  }
+
   /* =========================================================
      3. RUNTIME APP STATE
      ========================================================= */
@@ -3382,7 +3403,7 @@
     state.sessions = state.sessions.concat([completedSession]);
     state.extendedRest = initialRec.hours === 96;
     state.restReason = initialRec.text;
-    saveState(state);
+    if (!saveStateVerified(state)) warnSaveFailed();
 
     isFirstEverOpen = false;
     draftInputs = {};
@@ -3517,7 +3538,7 @@
       ctx.sessionRef.restReason = finalRec.text;
       state.extendedRest = finalRec.hours === 96;
       state.restReason = finalRec.text;
-      saveState(state);
+      if (!saveStateVerified(state)) warnSaveFailed();
       closeModal('postWorkoutModal');
       showToast('Rest set to ' + finalRec.text);
       switchScreen('home');
